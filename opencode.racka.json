@@ -1,0 +1,45 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "spark/spark-coder",
+  "permission": {
+    "external_directory": "allow",
+    "edit": "allow",
+    "bash": "allow"
+  },
+  "provider": {
+    "spark": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "DGX Spark (local)",
+      "options": {
+        "baseURL": "http://192.168.1.124:4000/v1",
+        "apiKey": "sk-spark"
+      },
+      "models": {
+        "spark-coder": {
+          "name": "Spark Coder — Qwen3.6 DFlash",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        }
+      }
+    },
+    "racka": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Racka-4B (HF endpoint)",
+      "options": {
+        "baseURL": "https://YOUR-ENDPOINT.us-east-1.aws.endpoints.huggingface.cloud/v1",
+        "apiKey": "hf_YOUR_TOKEN"
+      },
+      "models": {
+        "racka": {
+          "name": "Racka-4B",
+          "limit": {
+            "context": 40960,
+            "output": 4096
+          }
+        }
+      }
+    }
+  }
+}
